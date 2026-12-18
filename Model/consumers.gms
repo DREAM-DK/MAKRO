@@ -780,10 +780,10 @@ $IF %stage% == "exogenous_values":
   d1Arv[a,t]$(a18t100[a]) = (ErOverlev.l[a,t] < 0.995); # Kun aldersgrupper med forventet dødssansynlighed over 0.5% har arvemotiv
 
   # Elasticities of substitution in the private consumption nests
-  eC.l['cTurTjex'] = 1.25;
-  eC.l['cTurTjexVar'] = 0.94;
-  eC.l['cTurTjexVarEne'] = 0.26;
-  eC.l['Cx'] = 1.04;
+  eC.l['cTurTjex'] = 1.101;
+  eC.l['cTurTjexVar'] = 1.145;
+  eC.l['cTurTjexVarEne'] = 0.285;
+  eC.l['Cx'] = 1.052;
 
   # Andele for vanedannelse i forbrug er som udgangspunkt konstant,
   # men reduceres for de ældste kohorter (som har en væsentlig dødssandsynlighed) og dermed tyndere data og større variation
@@ -801,7 +801,7 @@ $IF %stage% == "exogenous_values":
 
   frKLeje2Bolig_t.l[t] = 1;
 
-  rSplurge_t.l[t] = 0.4; # matching parameter  
+  rSplurge_t.l[t] = 0.5; # matching parameter  
   rSplurgeBolig.l[a_,t] = 0.11; # matching parameter  
 
 # ======================================================================================================================

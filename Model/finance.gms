@@ -572,7 +572,7 @@ $IF %stage% == "exogenous_values":
   # --------------------------------------------------------------------------------------------------------------------
   # Finansiel accelerator
   # --------------------------------------------------------------------------------------------------------------------  
-  rFinAccel.l[sp] = 0.0; # Matching parameter
+  rFinAccel.l[sp] = 0.15; # Matching parameter
   rFinAccel.l['bol'] = 0;
   rFinAccel.l['udv'] = 0;
   rFinAccelTraeghed.l = 0.9;

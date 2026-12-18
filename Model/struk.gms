@@ -68,6 +68,7 @@ $IF %stage% == "variables":
     jsnSoegxDK[t] "J-led"
     jsqBVT[s_,t] "J-led"
     jsrJobFinding[a_,t] "J-led"
+    jrBVTGabError[t]  "J-led"
   ;
   $GROUP+ G_forecast_as_zero G_struk_forecast_as_zero$(tx1[t]);
 
@@ -82,7 +83,7 @@ $ENDIF
 $IF %stage% == "equations":
   $BLOCK B_struk_static G_struk_static$(tx0[t])
       # Key gaps between structural and actual levels
-    .. rBVTGab[t] =E= qBVTxudv[t] / sqBVTxudv[t] - 1;
+    .. rBVTGab[t] =E= qBVTxudv[t] / sqBVTxudv[t] - jrBVTGabError[t] - 1;
 
     .. rBeskGab[t] =E= nL[sTot,t] / snL[sTot,t] - 1;
 
@@ -168,9 +169,6 @@ $IF %stage% == "equations":
     dSoc2dPop[soc,t]$(t.val >= %BFR_t1%)..
       snSoc[soc,t] =E= dSoc2dBesk[soc,t] * snLHh[aTot,t] + dSoc2dPop[soc,t] * nPop['a15t100',t]
                      + nPop_Over100[t]$(sameas[soc,'pension']);
-
-    $(t.val >= %BFR_t1%)..
-      snSoc['boern',t] =E= nPop[aTot,t] - nPop['a15t100',t];
 
     $(t.val >= %cal_deep% and dSoc2dBesk.l[soc,t] <> 0).. snSoc_vaekst[soc,t] =E= snSoc[soc,t] / snSoc[soc,t-1];
 
@@ -311,7 +309,7 @@ $IF %stage% == "exogenous_values":
 # Load data
 # ======================================================================================================================
   # Estimerede konjugaturgab fra FM indlæses
-  $GROUP G_struk_FM rNettoArbstyGab, rBeskGab, rBVTGab;
+  $GROUP G_struk_FM rNettoArbstyGab, rBeskGab, rBVTGab, jrBVTGabError;
   $IF2 %FM_baseline%:
     @load(G_struk_FM, "../Data/FM_exogenous_forecast.gdx")
   $ENDIF2

@@ -1,6 +1,9 @@
 # ======================================================================================================================
 # Standard shocks
 # ======================================================================================================================
+# OBS: HER ER KODEN TIL EN DEL FORSKELLIGE STØD
+# KUN DE STØD DER IKKE ER KOMMENTERET UD ER OPDATERET OG TESTET PÅ DENNE VERSION AF MAKRO!!!
+
 $onDotL # Allow implicit .l suffix
 $SETLOCAL shock_year 2030;
 $SETLOCAL baseline_end 2129;

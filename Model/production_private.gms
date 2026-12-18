@@ -700,7 +700,7 @@ $IF %stage% == "exogenous_values":
 
   # Installationsomkostninger
   uKInstOmk.l['iB',sp,t] = 15.0; # Matching parameter
-  uKInstOmk.l['iM',sp,t] = 2.55389; # Matching parameter
+  uKInstOmk.l['iM',sp,t] = 10; # Matching parameter
 
   # Produktionselasticiteter
   eKELBR.l['byg'] = 0.88;

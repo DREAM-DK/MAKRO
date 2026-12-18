@@ -167,7 +167,7 @@ $IF %stage% == "exogenous_values":
 # Exogenous variables
 # ======================================================================================================================
   # Sættes for at matche SVARer mv.
-  upYTraeghed.l[sp] = 4.301253;
+  upYTraeghed.l[sp] = 8.4;
   upYTraeghed.l['udv'] = 0;
   upYTraeghed.l['bol'] = 0;
 $ENDIF
